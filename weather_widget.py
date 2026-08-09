@@ -115,32 +115,13 @@ class WeatherWidget(ctk.CTk):
             text_color="orange"
         )
         self.status_label.pack(pady=5)
-        
-        # Сохраняем последний город для автообновления
-        self.last_city = ""
-        
-        # Запускаем автообновление каждые 5 минут (300000 мс)
-        self.after(300000, self.auto_update)
     
-    def auto_update(self):
-        """Автообновление погоды для последнего запрошенного города"""
-        if self.last_city:
-            self.city_entry.delete(0, 'end')
-            self.city_entry.insert(0, self.last_city)
-            self.get_weather(is_auto_update=True)
-        # Планируем следующее обновление через 5 минут
-        self.after(300000, self.auto_update)
-    
-    def get_weather(self, is_auto_update=False):
+    def get_weather(self):
         city = self.city_entry.get().strip()
         
         if not city:
-            if not is_auto_update:
-                self.status_label.configure(text="⚠️ Введите название города", text_color="orange")
+            self.status_label.configure(text="⚠️ Введите название города", text_color="orange")
             return
-        
-        # Сохраняем город для автообновления
-        self.last_city = city
         
         try:
             # Запрос к API
