@@ -13,7 +13,7 @@ class WeatherWidget(ctk.CTk):
         
         # Настройка окна
         self.title("Погода")
-        self.geometry("350x450")
+        self.geometry("400x500")
         self.resizable(False, False)
         
         # Настройка темы
@@ -36,7 +36,7 @@ class WeatherWidget(ctk.CTk):
         self.city_entry = ctk.CTkEntry(
             self.main_frame,
             placeholder_text="Введите название города",
-            width=250,
+            width=300,
             height=40,
             font=ctk.CTkFont(size=14)
         )
@@ -48,7 +48,7 @@ class WeatherWidget(ctk.CTk):
             self.main_frame,
             text="🔍 Найти",
             command=self.get_weather,
-            width=250,
+            width=300,
             height=40,
             font=ctk.CTkFont(size=14, weight="bold")
         )
@@ -70,7 +70,7 @@ class WeatherWidget(ctk.CTk):
         self.temp_label = ctk.CTkLabel(
             self.result_frame,
             text="Температура: --°C",
-            font=ctk.CTkFont(size=24, weight="bold")
+            font=ctk.CTkFont(size=28, weight="bold")
         )
         self.temp_label.pack(pady=5)
         
